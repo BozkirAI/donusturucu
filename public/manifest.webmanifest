@@ -1,0 +1,30 @@
+{
+  "name": "KonPLR — BozkırEdu",
+  "short_name": "KonPLR",
+  "description": "KonPLR (BozkırEdu): Ücretsiz, reklamsız, yüzde yüz tarayıcı içi çalışan çevrimdışı PWA toplu görsel, veri tablosu, ses, doküman, ZIP ve geliştirici dönüştürücü.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "categories": ["utilities", "productivity", "developer tools"],
+  "icons": [
+    {
+      "src": "/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "konplr-donusturucu",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "KonPLR (BozkırEdu) — Ücretsiz, reklamsız, çevrimdışı PWA toplu dosya, görsel, veri tablosu, ses, doküman, arşiv ve geliştirici format dönüştürücü iş istasyonu.",
+  "author": "Deniz Çınar Güven (BozkırAI / BozkırEdu)",
+  "license": "MIT",
+  "homepage": "https://donustur.bozkiredu.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BozkirAI/donusturucu"
+  },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check:budget": "node scripts/check-budget.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "preact": "^10.26.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "playwright": "^1.52.0",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta id="theme-color-meta" name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/brand/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script src="/boot.js"></script>
+    <style>
+      #boot-curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: #000000;
+        color: #ffffff;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      :root[data-theme="dark"] #boot-curtain {
+        background: #ffffff;
+        color: #000000;
+      }
+      :root[data-boot-instant="1"] #boot-curtain {
+        display: none;
+      }
+    </style>
+
+    <title>KonPLR — BozkırEdu Çevrimdışı Yerel Dosya Dönüştürücü</title>
+    <meta
+      name="description"
+      content="KonPLR (BozkırEdu): Ücretsiz, reklamsız ve yüzde yüz tarayıcı içi çalışan çevrimdışı PWA görsel, veri tablosu, ses, doküman, ZIP ve geliştirici dönüştürücü."
+    />
+    <meta name="author" content="Deniz Çınar Güven (BozkırAI / BozkırEdu)" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://donustur.bozkiredu.org/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="BozkırEdu" />
+    <meta
+      property="og:title"
+      content="KonPLR — BozkırEdu Çevrimdışı Yerel Dosya Dönüştürücü"
+    />
+    <meta
+      property="og:description"
+      content="KonPLR ile dosyaları sunucuya yüklemeden tarayıcı içinde PNG/JPG/WebP/SVG, JSON/CSV/YAML/SQL, WAV, A4 PDF, ZIP ve SHA-256 dönüştürün."
+    />
+    <meta property="og:url" content="https://donustur.bozkiredu.org/" />
+    <meta
+      property="og:image"
+      content="https://donustur.bozkiredu.org/brand/og-cover.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="KonPLR — BozkırEdu çevrimdışı yerel dosya dönüştürücü iş istasyonu"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="KonPLR — BozkırEdu Çevrimdışı Yerel Dosya Dönüştürücü"
+    />
+    <meta
+      name="twitter:description"
+      content="Ücretsiz, reklamsız, günlük kotasız ve yüzde yüz yerel toplu dosya dönüştürücü ve boru hattı iş istasyonu."
+    />
+    <meta
+      name="twitter:image"
+      content="https://donustur.bozkiredu.org/brand/og-cover.png"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "KonPLR",
+        "alternateName": "BozkırEdu KonPLR Yerel Dosya Dönüştürücü",
+        "url": "https://donustur.bozkiredu.org/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+        "inLanguage": "tr",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "softwareVersion": "1.0.0",
+        "description": "Görsel (PNG, JPG, WebP, BMP, SVG, Favicon/PWA), veri tablosu (JSON, CSV, TSV, YAML, XML, SQL, Markdown, HTML), ses (16/24-bit PCM WAV), doküman (Markdown, HTML, A4 PDF), ZIP arşivi, geliştirici araçları ve çok adımlı boru hattı tarifleri sunan yüzde yüz tarayıcı içi çevrimdışı PWA iş istasyonu.",
+        "author": {
+          "@type": "Person",
+          "name": "Deniz Çınar Güven"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BozkırAI / BozkırEdu",
+          "url": "https://mtal.bozkiredu.org/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        },
+        "featureList": [
+          "Evrensel 1-100 dosya sürükle-bırak ve sihirli bayt algılama",
+          "PNG, JPG, WebP, BMP, SVG ve Favicon + PWA İkon Paketi üretimi",
+          "JSON, CSV, TSV, YAML, XML, SQL INSERT, Markdown ve HTML tablo dönüşümü",
+          "Web Audio API 16-bit ve 24-bit PCM WAV ses dönüştürücü",
+          "Markdown, Stilize HTML, A4 PDF ve yerel ZIP arşiv yöneticisi",
+          "SHA-256/384/512 checksum doğrulayıcı, Base64, Hex inceleyici ve OKLCH renk çevirici",
+          "Kaydedilebilir Zincirleme Dönüşüm Boru Hattı Tarifleri"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="boot-curtain" class="boot-curtain" aria-hidden="true">
+      <div style="font-size: 1.15rem; letter-spacing: -0.025em;">
+        <span style="font-weight: 300;">BozkırEdu</span>
+        <span style="opacity: 0.4; margin: 0 8px;">|</span>
+        <span style="font-weight: 400;">Kon</span><strong style="font-weight: 800;">PLR</strong>
+      </div>
+      <div style="font-size: 0.72rem; opacity: 0.7; font-family: ui-monospace, monospace;">
+        %100 yerel iş istasyonu hazırlanıyor
+      </div>
+    </div>
+
+    <div id="root"></div>
+
+    <noscript>
+      <main style="max-width:720px;margin:2rem auto;padding:1.5rem;font-family:system-ui,sans-serif;line-height:1.6">
+        <h1>KonPLR — BozkırEdu Çevrimdışı Yerel Dosya Dönüştürücü</h1>
+        <p>
+          KonPLR (BozkırEdu), dosyalarınızı hiçbir sunucuya yüklemeden tarayıcınızda dönüştüren
+          ücretsiz, reklamsız ve MIT lisanslı bir PWA iş istasyonudur.
+        </p>
+        <ul>
+          <li>Görsel ve İkon Motoru: PNG, JPG, WebP, BMP, SVG ve Favicon + PWA İkon Paketi</li>
+          <li>Veri ve Tablo Motoru: JSON, CSV, TSV, YAML, XML, SQL INSERT, Markdown ve HTML</li>
+          <li>Ses ve Dalga Motoru: Web Audio API ile 16-bit ve 24-bit PCM WAV</li>
+          <li>Doküman ve Arşiv Motoru: Markdown, Stilize HTML, A4 PDF ve saf yerel ZIP</li>
+          <li>Geliştirici Stüdyosu: SHA-256/384/512, Base64, Hex İnceleyici, Unix Zaman ve OKLCH</li>
+          <li>Zincirleme Boru Hattı: Kaydedilebilir çok adımlı toplu dönüşüm tarifleri</li>
+        </ul>
+        <p>Yerel dönüşüm motorlarını kullanmak için tarayıcınızda JavaScript'i etkinleştirin.</p>
+      </main>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

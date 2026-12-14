@@ -1,0 +1,357 @@
+/* Circular View Transitions theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: vt-theme-circle 460ms var(--ease-out) both;
+}
+
+@keyframes vt-theme-circle {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+}
+
+/* Suppress CSS color transitions during instant theme swap */
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* Boot ink curtain (GPU transform + opacity only) */
+.boot-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background-color: var(--inv-bg);
+  color: var(--inv-ink);
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 440ms var(--ease-out),
+    opacity 320ms ease-out;
+}
+
+.boot-curtain[data-ready="true"] {
+  transform: translate3d(0, -100%, 0);
+  opacity: 0;
+}
+
+:root[data-boot-instant="1"] .boot-curtain {
+  display: none !important;
+}
+
+/* Shared sliding active tab pill using CSS linear() spring */
+.tab-pill-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: calc(var(--radius-control) + 1px);
+  background-color: var(--inv-bg);
+  pointer-events: none;
+  transform-origin: left center;
+  transition:
+    transform 420ms var(--spring-pill),
+    opacity 160ms ease-out;
+}
+
+/* Cursor spotlight card (fine pointer only, strictly opacity + radial mask) */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color),
+    transparent 72%
+  );
+  transition: opacity 220ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+:root[data-effects="off"] .spotlight-card::after {
+  display: none;
+}
+
+/* Pressable scale feedback (exact 0.96 per better-motion) */
+.pressable {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out,
+    opacity 150ms ease-out;
+}
+
+.pressable:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+/* Smooth icon morph for copy / download buttons */
+.icon-morph-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon-morph-item {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 280ms var(--ease-snappy),
+    opacity 220ms ease-out;
+}
+
+.icon-morph-item[data-active="false"] {
+  opacity: 0;
+  transform: scale(0.25);
+  pointer-events: none;
+}
+
+.icon-morph-item[data-active="true"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Universal drop overlay magnetic vacuum rings (GPU transform + opacity) */
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--surface-page) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+
+.drop-overlay[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vacuum-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1.5px dashed var(--border-strong);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.drop-overlay[data-open="true"] .vacuum-ring-1 {
+  width: 240px;
+  height: 240px;
+  animation: vacuum-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.drop-overlay[data-open="true"] .vacuum-ring-2 {
+  width: 380px;
+  height: 380px;
+  animation: vacuum-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.45s infinite;
+}
+
+.drop-overlay[data-open="true"] .vacuum-ring-3 {
+  width: 520px;
+  height: 520px;
+  animation: vacuum-in 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s infinite;
+}
+
+@keyframes vacuum-in {
+  0% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+}
+
+/* Magic byte badge spring pop-in */
+.magic-badge-enter {
+  animation: magic-badge-pop 460ms var(--spring-badge) both;
+}
+
+@keyframes magic-badge-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.72) translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* Compression size comparison bar (GPU scaleX only) */
+.size-bar-fill {
+  transform-origin: left center;
+  transition: transform 540ms var(--spring-bar);
+}
+
+/* Live data converter target sync highlight pulse (opacity only) */
+.sync-shimmer-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--border-strong);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.sync-shimmer-ring[data-pulse="true"] {
+  animation: sync-flash 380ms var(--ease-out) both;
+}
+
+@keyframes sync-flash {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Pipeline SVG luminous data pulse */
+.pipeline-wire-pulse {
+  stroke-dasharray: 18 140;
+  stroke-dashoffset: 158;
+  opacity: 0;
+}
+
+.pipeline-wire-pulse[data-flowing="true"] {
+  opacity: 1;
+  animation: wire-flow 850ms linear infinite;
+}
+
+@keyframes wire-flow {
+  from {
+    stroke-dashoffset: 158;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pipeline-node-done {
+  animation: node-check-pop 380ms var(--spring-badge) both;
+}
+
+@keyframes node-check-pop {
+  from {
+    transform: scale(0.84);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Tab panel quick subtle entrance */
+.panel-enter {
+  animation: panel-fade 220ms var(--ease-out) both;
+}
+
+@keyframes panel-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Low-RAM / Animations-Off & prefers-reduced-motion full compliance */
+:root[data-animations="off"] *,
+:root[data-animations="off"] *::before,
+:root[data-animations="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+:root[data-effects="off"] body {
+  background-image: none;
+}
+
+:root[data-effects="off"] .glass-header,
+:root[data-effects="off"] .drop-overlay {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: var(--surface-page);
+}
+
+:root[data-effects="off"] .panel-frame,
+:root[data-effects="off"] .surface-card {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root),
+  ::view-transition-old(root) {
+    animation: none !important;
+  }
+
+  .vacuum-ring,
+  .magic-badge-enter,
+  .pipeline-wire-pulse,
+  .pipeline-node-done,
+  .panel-enter,
+  .sync-shimmer-ring {
+    animation: none !important;
+  }
+
+  .tab-pill-indicator,
+  .size-bar-fill,
+  .icon-morph-item,
+  .boot-curtain {
+    transition-duration: 0.01ms !important;
+  }
+}
