@@ -41,7 +41,7 @@ export default function DevStudio({ incomingFiles }: DevStudioProps) {
 
   // URL & HTML Escape
   const [escMode, setEscMode] = useState<"urlEnc" | "urlDec" | "htmlEnc" | "htmlDec">("urlEnc");
-  const [escInput, setEscInput] = useState("https://donustur.bozkiredu.org/?sorgu=Bilişim & Kodlama <2026>");
+  const [escInput, setEscInput] = useState("https://donusturucu.bozkiredu.org/?sorgu=Bilişim & Kodlama <2026>");
 
   // Hex Viewer
   const [hexBytes, setHexBytes] = useState<Uint8Array>(() =>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://donustur.bozkiredu.org/sitemap.xml
+Sitemap: https://donusturucu.bozkiredu.org/sitemap.xml

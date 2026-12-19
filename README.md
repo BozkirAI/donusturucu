@@ -9,7 +9,7 @@
 <h3 align="center">KonPLR — BozkırEdu çevrimdışı yerel dosya ve format dönüştürme iş istasyonu</h3>
 
 <p align="center">
-  <strong>Canlı Adres:</strong> <a href="https://donustur.bozkiredu.org">https://donustur.bozkiredu.org</a> ·
+  <strong>Canlı Adres:</strong> <a href="https://donusturucu.bozkiredu.org">https://donusturucu.bozkiredu.org</a> ·
   <strong>Depo:</strong> <a href="https://github.com/BozkirAI/donusturucu">BozkirAI/donusturucu</a> ·
   <strong>Geliştirici:</strong> Deniz Çınar Güven (BozkırAI / BozkırEdu) ·
   <strong>Lisans:</strong> MIT

@@ -202,7 +202,7 @@ export function App() {
             <div className="lg:col-span-8 space-y-2.5">
               <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium" style={{ borderColor: "var(--border-hairline)", backgroundColor: "var(--surface-subtle)", color: "var(--ink-secondary)" }}>
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "var(--accent-ok)" }} aria-hidden="true" />
-                <span>KonPLR · donustur.bozkiredu.org · Çevrimdışı PWA · MIT</span>
+                <span>KonPLR · donusturucu.bozkiredu.org · Çevrimdışı PWA · MIT</span>
               </div>
               <h1
                 id="hero-title"

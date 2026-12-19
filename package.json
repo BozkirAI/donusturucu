@@ -6,7 +6,7 @@
   "description": "KonPLR (BozkırEdu) — Ücretsiz, reklamsız, çevrimdışı PWA toplu dosya, görsel, veri tablosu, ses, doküman, arşiv ve geliştirici format dönüştürücü iş istasyonu.",
   "author": "Deniz Çınar Güven (BozkırAI / BozkırEdu)",
   "license": "MIT",
-  "homepage": "https://donustur.bozkiredu.org",
+  "homepage": "https://donusturucu.bozkiredu.org",
   "repository": {
     "type": "git",
     "url": "https://github.com/BozkirAI/donusturucu"
